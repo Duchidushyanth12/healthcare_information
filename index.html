@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healthcare Information Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Mobile backdrop -->
+    <div class="scrim" id="scrim" hidden></div>
+
+    <!-- Left Rail: Knowledge Scope -->
+    <aside class="sidebar" id="sidebar" aria-label="Knowledge scope and settings">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </span>
+          <div class="brand-text">
+            <span class="brand-name">Health Guide</span>
+            <span class="brand-sub">Handbook Assistant</span>
+          </div>
+        </div>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" type="button" aria-label="Close sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <button class="new-chat-btn" id="newChatBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        <span>New conversation</span>
+      </button>
+
+      <div class="sidebar-section">
+        <h2 class="section-label">Topics</h2>
+        <nav class="topic-list" id="topicList" aria-label="Filter answers by handbook topic">
+          <!-- Populated by app.js -->
+        </nav>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-label-row">
+          <h2 class="section-label">Sources</h2>
+          <span class="meta-count" id="docStats">—</span>
+        </div>
+        <ul class="source-docs" id="sourceDocs"></ul>
+        <label class="upload-btn" for="fileUploadInput">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span>Add document</span>
+        </label>
+        <input id="fileUploadInput" type="file" accept=".pdf,.txt,.md" hidden />
+        <p class="upload-status" id="uploadStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="settings-trigger" id="openSettingsBtn" type="button">
+          <span class="mode-dot" id="modeDot" aria-hidden="true"></span>
+          <span class="settings-trigger-label" id="modeLabel">Handbook excerpt mode</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="openSidebarBtn" type="button" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="17" x2="20" y2="17"/>
+            </svg>
+          </button>
+          <div class="active-context">
+            <h1 class="page-title">Healthcare Information Assistant</h1>
+            <span class="topic-badge" id="activeTopicLabel">All topics</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="lang-toggle" role="group" aria-label="Response language">
+            <button type="button" class="lang-btn is-active" data-lang="English" aria-pressed="true">English</button>
+            <button type="button" class="lang-btn" data-lang="Telugu" aria-pressed="false">తెలుగు</button>
+          </div>
+
+          <button class="ghost-btn" id="toggleEvidenceBtn" type="button" aria-expanded="false" aria-controls="evidenceDrawer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+              <line x1="8" y1="17" x2="13" y2="17"/>
+            </svg>
+            <span class="btn-text">Evidence</span>
+            <span class="evidence-count" id="evidenceCount" hidden>0</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="chat-scroll" id="chatScroll" tabindex="-1">
+        <div class="chat-inner">
+          <!-- Empty State -->
+          <section class="empty-state" id="emptyState" aria-label="Get started">
+            <p class="empty-eyebrow">Grounded in your handbook</p>
+            <h2 class="empty-heading">What health topic would you like to understand?</h2>
+            <p class="empty-copy">
+              Ask in plain language about nutrition, hygiene, common conditions, first aid, or preventive care.
+              Every answer links to the exact PDF page it came from.
+            </p>
+
+            <div class="starter-list" id="starterList" aria-label="Suggested questions">
+              <button type="button" class="starter-item" data-question="What are the components of a balanced diet?">
+                <span>What are the components of a balanced diet?</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+              <button type="button" class="starter-item" data-question="What are the common warning signs of diabetes?">
+                <span>What are the common warning signs of diabetes?</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+              <button type="button" class="starter-item" data-question="What are the basic first aid steps for a minor burn?">
+                <span>What are the basic first aid steps for a minor burn?</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+              <button type="button" class="starter-item" data-question="How long should I wash my hands and when?">
+                <span>How long should I wash my hands and when?</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+              <button type="button" class="starter-item" data-question="Why are regular health checkups important?">
+                <span>Why are regular health checkups important?</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- Message Thread -->
+          <section class="message-list" id="messageList" aria-live="polite" aria-label="Conversation" hidden></section>
+        </div>
+      </main>
+
+      <!-- Composer -->
+      <div class="composer-dock">
+        <div class="composer-inner">
+          <form class="composer" id="chatForm">
+            <label for="questionInput" class="sr-only">Ask a healthcare education question</label>
+            <textarea
+              id="questionInput"
+              rows="1"
+              placeholder="Ask a health education question…"
+              autocomplete="off"
+              maxlength="2000"
+            ></textarea>
+            <button type="submit" class="send-btn" id="sendBtn" aria-label="Send question" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="19" x2="12" y2="5"/>
+                <polyline points="5 12 12 5 19 12"/>
+              </svg>
+            </button>
+          </form>
+          <p class="disclaimer">
+            Educational summary only — not medical advice or diagnosis. Do not enter personal health details.
+            Emergency? Call <strong>112</strong> · Mental health support: <strong>14416</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Evidence Drawer -->
+    <aside class="evidence-drawer" id="evidenceDrawer" aria-label="Retrieved handbook evidence" hidden>
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title">Retrieved evidence</h2>
+          <p class="drawer-sub">Exact passages used for the latest answer</p>
+        </div>
+        <button class="icon-btn" id="closeEvidenceBtn" type="button" aria-label="Close evidence panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="evidenceBody">
+        <div class="drawer-empty">
+          <p>Ask a question to inspect the exact handbook passages and PDF page numbers behind the answer.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Settings Modal -->
+  <dialog class="modal" id="settingsModal" aria-labelledby="settingsTitle">
+    <form method="dialog" class="modal-card" id="settingsForm">
+      <div class="modal-header">
+        <h2 id="settingsTitle">Assistant settings</h2>
+        <button class="icon-btn" id="closeSettingsBtn" type="button" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          The app works out of the box in <strong>Handbook excerpt mode</strong> using local TF-IDF retrieval.
+          Optionally add a Gemini API key to enable live AI-synthesized answers and direct Telugu responses.
+        </p>
+
+        <div class="field">
+          <label for="apiKeyInput">Gemini API key (optional)</label>
+          <input
+            id="apiKeyInput"
+            type="password"
+            placeholder="AIza…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <p class="field-hint">
+            Kept only in your current browser tab (<code>sessionStorage</code>) and never saved to disk.
+          </p>
+        </div>
+
+        <div class="status-card" id="settingsStatusCard">
+          <span class="mode-dot" id="settingsModeDot"></span>
+          <div>
+            <strong id="settingsModeTitle">Local handbook mode</strong>
+            <p id="settingsModeDesc">Answers are extracted directly from the most relevant PDF passages.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="text-btn" id="clearKeyBtn">Clear key</button>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="cancelSettingsBtn">Cancel</button>
+          <button type="submit" class="primary-btn">Save settings</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
