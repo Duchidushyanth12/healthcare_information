@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+
+# Environment & secrets
+.env
+.env.*
+*.key
+
+# Local caches / vector DBs
+chroma_db/
+.DS_Store
+Thumbs.db
